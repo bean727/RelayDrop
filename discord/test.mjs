@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import worker, { SITE, transferLink, respond } from './worker.mjs';
+const code = `relaydrop-${'a'.repeat(32)}.${'b'.repeat(48)}`;
+assert.equal(transferLink(code), SITE + '#receive=' + code);
+assert.equal(transferLink(SITE + '#receive=' + code), SITE + '#receive=' + code);
+assert.equal(transferLink('https://evil.example/#receive=' + code), null);
+assert.equal(transferLink('bogus'), null);
+const command = (name, value) => ({ type: 2, data: { name, options: value ? [{ name: 'link', value }] : [] } });
+assert.equal(respond(command('relay-share', code)).data.flags, 0);
+assert.equal(respond(command('relay-receive', code)).data.flags, 64);
+assert.equal(respond(command('relaydrop')).data.flags, 64);
+assert.equal(respond(command('relay-share', 'invalid')).data.flags, 64);
+assert.deepEqual(respond({ type: 1 }), { type: 1 });
+const keys = await crypto.subtle.generateKey('Ed25519', true, ['sign', 'verify']);
+const env = { DISCORD_PUBLIC_KEY: Buffer.from(await crypto.subtle.exportKey('raw', keys.publicKey)).toString('hex') };
+const body = JSON.stringify({ type: 1 });
+const timestamp = String(Math.floor(Date.now() / 1000));
+const signature = Buffer.from(await crypto.subtle.sign('Ed25519', keys.privateKey, new TextEncoder().encode(timestamp + body))).toString('hex');
+const req = (raw, sig) => new Request('https://test.example/', { method: 'POST', headers: { 'X-Signature-Timestamp': timestamp, 'X-Signature-Ed25519': sig }, body: raw });
+assert.deepEqual(await (await worker.fetch(req(body, signature), env)).json(), { type: 1 });
+assert.equal((await worker.fetch(req(body + ' ', signature), env)).status, 401);
+assert.equal((await worker.fetch(req(body, '0'.repeat(128)), env)).status, 401);
+console.log('RelayDrop Discord tests passed');
+
