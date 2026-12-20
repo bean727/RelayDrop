@@ -34,10 +34,18 @@
 :root[data-studio-style="shared"] body[data-app] #appearance .theme{background:var(--theme-surface);border:1px solid var(--theme-border)}
 :root[data-studio-style="shared"] body[data-app] #appearance .theme.active{background:var(--theme-selected-bg);border-color:var(--theme-selected-border);outline:0}
 :root[data-studio-style="shared"] body[data-app] #appearance .theme:hover{border-color:var(--blue2)}
-/* Same brand header in every tool, even when using a local color variant. */
+/* Consistent header, with each tool retaining its own launcher icon. */
 body[data-app] header.studio-top{width:min(1120px,calc(100% - 48px));margin:auto;min-height:88px;display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px;background:transparent;border-bottom:1px solid var(--line)}
 body[data-app] .studio-brand{display:flex;align-items:center;gap:10px;min-width:0;color:var(--fg);text-decoration:none}
-body[data-app] .studio-brand .brand-mark{flex:none;margin:0;width:40px;height:40px}
+body[data-app] .studio-app-icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--app-icon-bg);color:var(--app-icon-fg);border:1px solid color-mix(in srgb,var(--app-icon-fg) 35%,white);font:800 23px/1 system-ui,sans-serif;letter-spacing:-.05em;box-shadow:0 3px 10px #0002}
+body[data-app="netdrop"]{--app-icon-bg:#dcf9ef;--app-icon-fg:#45b59f}body[data-app="netdrop"] .studio-app-icon::before{content:"◉"}
+body[data-app="compress"]{--app-icon-bg:#ffe5cf;--app-icon-fg:#bf7144}body[data-app="compress"] .studio-app-icon::before{content:"⇥"}
+body[data-app="clipboard"]{--app-icon-bg:#fff2c3;--app-icon-fg:#d8a530}body[data-app="clipboard"] .studio-app-icon::before{content:"▤"}
+body[data-app="organizer"]{--app-icon-bg:#e4f3d9;--app-icon-fg:#67965c}body[data-app="organizer"] .studio-app-icon::before{content:"▰"}
+body[data-app="text"]{--app-icon-bg:#e6dbff;--app-icon-fg:#9582c9}body[data-app="text"] .studio-app-icon::before{content:"Aa"}
+body[data-app="qr"]{--app-icon-bg:#ebf0f5;--app-icon-fg:#5b6877}body[data-app="qr"] .studio-app-icon::before{content:"▦"}
+body[data-app="audio"]{--app-icon-bg:#ffebc7;--app-icon-fg:#b87f36}body[data-app="audio"] .studio-app-icon::before{content:"♫"}
+body[data-app="bg"]{--app-icon-bg:#ffe3f5;--app-icon-fg:#cf6aaf}body[data-app="bg"] .studio-app-icon::before{content:"◐"}
 body[data-app] .studio-brand #brand{font-weight:780;letter-spacing:-1px;text-align:left;font-size:24px;line-height:1.14;overflow-wrap:anywhere}
 body[data-app] .studio-top-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
 body[data-app] .studio-top .back{border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--fg);font-size:14px;padding:10px 14px;white-space:nowrap;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
@@ -61,9 +69,7 @@ body[data-app] .studio-title-accent{color:inherit}
  body[data-app] header.studio-top{width:100%;max-width:100%;min-height:65px;padding:calc(7px + var(--safe-top,0px)) max(12px,var(--safe-right,0px)) 7px max(12px,var(--safe-left,0px));display:flex;gap:8px;background:var(--bg);position:sticky;top:0;z-index:10}
  :root[data-studio-style="shared"] body[data-app] header.studio-top{background:var(--bg)}
  body[data-app] .studio-brand{gap:6px}
- body[data-app] .studio-brand .brand-mark{width:30px;height:30px;border-radius:9px}
- body[data-app] .studio-brand .brand-mark span{width:17px;left:5px;top:10px;height:5px}
- body[data-app] .studio-brand .brand-mark span+span{width:14px;left:10px;top:16px;height:5px}
+ body[data-app] .studio-app-icon{width:30px;height:30px;border-radius:8px;font-size:18px}
  body[data-app] .studio-brand #brand{font-size:clamp(14px,4.3vw,19px);letter-spacing:-.04em}
  body[data-app] .studio-top-actions{gap:6px}
  body[data-app] .studio-top .back{font-size:12px;min-height:44px;padding:6px 9px}
