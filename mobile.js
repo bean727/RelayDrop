@@ -16,20 +16,18 @@
   window.MobileUX={mobile,shareButton,goToPreview};
   function launcher(){
     const grid=document.querySelector('.channel-grid');if(!grid)return;
-    const root=document.documentElement,cards=[...grid.querySelectorAll('.channel:not(.channel-next)')];
-    cards.forEach((c,i)=>c.dataset.page=String(Math.floor(i/6)));
-    const count=Math.max(1,Math.ceil(cards.length/6));let page=0;
-    const nav=document.createElement('nav');nav.className='mobile-pager';nav.setAttribute('aria-label','Launcher pages');
+    const root=document.documentElement,cards=[...grid.querySelectorAll('a.channel')];
+    const nav=document.createElement('nav');nav.className='mobile-pager';nav.setAttribute('aria-label','Launcher pages');grid.after(nav);
     const prev=document.createElement('button'),next=document.createElement('button'),dots=document.createElement('div');
-    prev.type=next.type='button';prev.textContent='‹';next.textContent='›';prev.setAttribute('aria-label','Previous page');next.setAttribute('aria-label','Next page');
-    const items=[];for(let i=0;i<count;i++){const b=document.createElement('button');b.type='button';b.dataset.dot='';b.setAttribute('aria-label','Page '+(i+1)+' of '+count);b.onclick=()=>setPage(i);items.push(b);dots.append(b)}
-    nav.append(prev,dots,next);grid.after(nav);
-    function setPage(n){page=Math.max(0,Math.min(count-1,n));root.dataset.mobilePage=page;prev.disabled=page===0;next.disabled=page===count-1;for(const [i,b] of items.entries())b.setAttribute('aria-current',String(i===page))}
-    prev.onclick=()=>setPage(page-1);next.onclick=()=>setPage(page+1);setPage(0);
+    prev.type=next.type='button';prev.textContent='<';next.textContent='>';prev.setAttribute('aria-label','Previous page');next.setAttribute('aria-label','Next page');nav.append(prev,dots,next);
+    let page=0,per=0,items=[],fillers=[];
+    function layout(){const n=narrow.matches?6:12;if(n!==per){per=n;page=0;for(const f of fillers)f.remove();fillers=[];const total=Math.ceil(cards.length/per)*per;for(let i=cards.length;i<total;i++){const f=document.createElement('div');f.className='channel empty-channel';f.setAttribute('aria-hidden','true');f.innerHTML='<div class="channel-art"></div>';grid.append(f);fillers.push(f)}dots.replaceChildren();items=[];for(let i=0;i<total/per;i++){const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.setAttribute('aria-label','Page '+(i+1)+' of '+total/per);b.onclick=()=>setPage(i);items.push(b);dots.append(b)}}setPage(page)}
+    function setPage(n){page=Math.max(0,Math.min(items.length-1,n));const isConsole=root.dataset.hubMode==='console';[...cards,...fillers].forEach((c,i)=>c.classList.toggle('page-hidden',isConsole&&Math.floor(i/per)!==page));prev.disabled=page===0;next.disabled=page===items.length-1;for(const [i,b] of items.entries())b.setAttribute('aria-current',String(i===page))}
+    prev.onclick=()=>setPage(page-1);next.onclick=()=>setPage(page+1);layout();
+    narrow.addEventListener('change',layout);new MutationObserver(()=>setPage(page)).observe(root,{attributes:true,attributeFilter:['data-hub-mode']});
     let start;grid.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null},{passive:true});
     grid.addEventListener('touchcancel',()=>start=null,{passive:true});
-    grid.addEventListener('touchend',e=>{if(!start||!narrow.matches||root.dataset.hubMode!=='console')return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.4*Math.abs(dy))setPage(page+(dx<0?1:-1))},{passive:true});
-    grid.addEventListener('keydown',e=>{if(!narrow.matches||root.dataset.hubMode!=='console')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setPage(page+(e.key==='ArrowRight'?1:-1));cards.find(c=>c.dataset.page===String(page)&&c.matches('a'))?.focus()}});
+    grid.addEventListener('touchend',e=>{if(!start||root.dataset.hubMode!=='console')return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.4*Math.abs(dy))setPage(page+(dx<0?1:-1))},{passive:true});
   }
   function studioPickers(){
     if(!document.body.dataset.app)return;

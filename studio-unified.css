@@ -84,3 +84,8 @@ body[data-app] .studio-title-accent{color:inherit}
  body[data-app] #appearance .dialogHead{padding:10px 14px}
  body[data-app] #appearance #themes{padding:12px}
 }
+
+body[data-app="pdf"]{--app-icon-bg:#ffe0e5;--app-icon-fg:#bb5361}body[data-app="pdf"] .studio-app-icon::before{content:"PDF";font-size:.68em}
+body[data-app="archive"]{--app-icon-bg:#ffe8c7;--app-icon-fg:#92633a}body[data-app="archive"] .studio-app-icon::before{content:"ZIP";font-size:.68em}
+body[data-app="record"]{--app-icon-bg:#ffe1e5;--app-icon-fg:#c43d51}body[data-app="record"] .studio-app-icon::before{content:"●";font-size:.68em}
+.extra-preview canvas{width:100%;height:auto;max-height:650px;object-fit:contain}.extra-preview video{width:100%;max-height:500px}.extra-list button{text-align:left;overflow-wrap:anywhere}.extra-list .row button{flex:1}.extra-list .row input{width:auto}.extra-list .row{flex-wrap:nowrap}.extra-list .row label{min-width:0;flex:1;display:flex;align-items:center;overflow-wrap:anywhere}.extra-list .row label span{min-width:0;overflow-wrap:anywhere}.extra-list .row button{flex:0 0 auto}.extra-list .row input{flex:none}.rec-clock{font-variant-numeric:tabular-nums;font-size:32px;font-weight:800}
