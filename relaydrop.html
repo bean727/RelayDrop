@@ -219,7 +219,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
             <div class="share-heading"><div class="live-icon"><span></span></div><div><h2 id="senderTitle">Share link is live</h2><p id="shareStatus" role="status">Waiting for a recipient</p></div></div>
             <label id="shareLabel" class="field-label" for="shareUrl">Temporary download link</label>
             <div class="input-group"><input id="shareUrl" readonly><button id="copyLink" class="button primary">Copy link</button></div>
-            <div class="share-tools"><button id="copyDiscord" class="button secondary small">Copy Discord message</button><button id="nativeShare" class="button secondary small" hidden>Share via device</button></div><div class="notice" id="shareNotice">Keep this tab open until the downloads finish. Anyone with the link can access your selected files while sharing is active.</div>
+            <div class="share-tools"><button type="button" id="showPairingQR" class="button secondary small">Show QR code</button><button id="copyDiscord" class="button secondary small">Copy Discord message</button><button id="nativeShare" class="button secondary small" hidden>Share via device</button></div><div id="pairingQRPreview" hidden></div><div class="notice" id="shareNotice">Keep this tab open until the downloads finish. Anyone with the link can access your selected files while sharing is active.</div>
             <div id="activeNote" class="transfer-note" hidden><strong>Your note</strong><p id="activeNoteText"></p></div><div class="section-head share-list-head"><h3 id="shareSummary">Sharing files</h3><span id="recipientCount" class="subtle">0 connected</span></div>
             <div id="sharingFiles" class="file-list"></div>
             <div id="senderTransfers" class="transfer-log"></div>
@@ -297,6 +297,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
   </dialog>
 <dialog id="editDialog" class="preview-dialog edit-dialog" aria-labelledby="editTitle"><header class="settings-header"><div><h2 id="editTitle">Edit file</h2><p id="editFileName" class="subtle"></p></div><button id="editClose" class="icon-button close-icon" aria-label="Close editor">&times;</button></header><section class="edit-body"><div id="editStage" class="edit-stage"></div><div id="editControls" class="edit-controls"></div><p id="editStatus" class="edit-status" role="status" aria-live="polite"></p></section><footer class="preview-footer"><label id="editKeepWrap" class="subtle"><input type="checkbox" id="editKeep"> Keep original too</label><div><button id="editCancel" class="button secondary">Cancel</button><button id="editApply" class="button primary" disabled>Apply edit</button></div></footer></dialog>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="pairing-qr.js"></script>
 <script>
 "use strict";
 (function(root){
@@ -563,6 +564,7 @@ function senderStatus(session){
   const log=$("senderTransfers");log.replaceChildren(...entries.map(c=>{const div=document.createElement("div");div.className="log-row";const left=document.createElement("span"),right=document.createElement("span");left.textContent=c.last||"Transfer";right.textContent=c.transferring?Math.floor(c.percent||0)+"% sent":"Sent";div.append(left,right);return div}))
 }
 function stopSender(message=""){
+  pairingQR.reset();
   const s=state.sender;if(!s)return;
   state.sender=null;clearTimeout(s.timer);
   for(const c of s.clients.values()){c.cancelled=true;c.ack?.reject(new Error("Sharing stopped."));try{c.conn.close()}catch{}}
@@ -612,7 +614,7 @@ $("startShare").onclick=()=>{
     peer.on("connection",conn=>incoming(session,conn));
     peer.on("open",()=>{
       if(state.sender!==session)return;clearTimeout(session.timer);show("sendSetup",false);show("activeShare",true);
-      $("shareUrl").value=localMode?id+"."+secret:new URL(".",location.href).href+"#receive="+id+"."+secret;set("copyLink",copyLabel);
+      pairingQR.reset();$("shareUrl").value=localMode?id+"."+secret:new URL(".",location.href).href+"#receive="+id+"."+secret;set("copyLink",copyLabel);
       $("sharingFiles").replaceChildren(...session.files.map(f=>createRow(f)));set("activeNoteText",session.note);show("activeNote",!!session.note);
       set("shareSummary",formatCount(session.files.length,"file")+" · "+T.bytes(totalOf(session.files)));senderStatus(session);
     });
@@ -620,6 +622,7 @@ $("startShare").onclick=()=>{
     peer.on("error",err=>{if(state.sender===session)stopSender("Unable to start or maintain sharing: "+errorText(err))})
   }catch(err){stopSender(errorText(err))}
 };
+const pairingQR=PairingQR($("showPairingQR"),$("pairingQRPreview"),()=>{if(!state.sender)return "";const value=$("shareUrl").value;return localMode?"https://bean727.github.io/RelayDrop/#receive="+value:value});
 $("stopShare").onclick=()=>stopSender();
 $("copyLink").onclick=async()=>{
   try{await navigator.clipboard.writeText($("shareUrl").value);set("copyLink","Copied!")}
@@ -1047,7 +1050,6 @@ if(localMode){set("senderTitle","Share code is live");set("shareLabel","Temporar
 </script>
 </body>
 </html>
-
 
 
 
