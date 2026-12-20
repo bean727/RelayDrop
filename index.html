@@ -767,7 +767,7 @@ function previewActionsLocked(locked,r){
 function disposePreview(){
   const p=state.preview;if(!p)return;
   state.preview=null;
-  if(p.url){URL.revokeObjectURL(p.url);p.url=null}
+  p.stopVideo?.();if(p.url){URL.revokeObjectURL(p.url);p.url=null}
   $("previewStage").replaceChildren();
   if(p.loading&&state.download===p.download){
     p.download.cancelled=true;
@@ -863,6 +863,52 @@ function renderMediaPreview(p,blob,kind,mime){
   el.onerror=()=>{if(state.preview===p&&p.url===url){previewStageMessage("Preview unavailable","Your browser could not render this format. You can still save the original file.");previewNotice("The file is available to download.")}};
   $("previewStage").replaceChildren(el);
 }
+
+let videoWorkerPromise;
+function videoWorker(){
+  if(!navigator.serviceWorker||!isSecureContext||location.protocol==='file:')return Promise.resolve(false);
+  if(!videoWorkerPromise)videoWorkerPromise=(async()=>{
+    try{
+      const url=new URL('relaydrop-video-sw.js',location.href);url.hash='';url.search='';
+      await navigator.serviceWorker.register(url.href);
+      await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,3500))]);
+      if(navigator.serviceWorker.controller?.scriptURL===url.href)return true;
+      return await new Promise(resolve=>{let timer;const check=()=>{if(navigator.serviceWorker.controller?.scriptURL===url.href){clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',check);resolve(true)}};navigator.serviceWorker.addEventListener('controllerchange',check);timer=setTimeout(()=>{navigator.serviceWorker.removeEventListener('controllerchange',check);resolve(false)},3500);check()});
+    }catch{return false}
+  })();
+  return videoWorkerPromise;
+}
+async function streamVideoPreview(p,mime){
+  const {file,receiver:r,download:d}=p;
+  const supported=await videoWorker();
+  if(state.preview!==p||d.cancelled)return;
+  if(!supported||!file.size){const blob=await previewRange(p,0,file.size,'Receiving original video');if(state.preview===p){renderMediaPreview(p,blob,'video',mime);previewNotice('Original video loaded. Streaming requires the hosted website and an active service worker.')}return}
+  const token=T.randomHex(16),parts=[],waiters=new Set(),ports=new Set();let received=0,closed=false,failed=false,complete=false;
+  const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='auto';video.className='preview-video';
+  function flush(){for(const wake of [...waiters])wake()}
+  function read(offset,length){return new Promise((resolve,reject)=>{const wake=()=>{
+    if(closed||failed){waiters.delete(wake);reject(Error('Video transfer interrupted'));return}
+    if(offset>=received)return;
+    waiters.delete(wake);let low=0,high=parts.length-1;while(low<high){const mid=(low+high+1)>>1;if(parts[mid].offset<=offset)low=mid;else high=mid-1}const part=parts[low],begin=offset-part.offset;resolve(part.bytes.slice(begin,begin+length));
+  };waiters.add(wake);wake()})}
+  const listener=e=>{if(e.data?.type!=='relaydrop-video'||e.data.token!==token||!e.ports?.[0])return;const port=e.ports[0];ports.add(port);port.onmessage=async ev=>{const {offset,length}=ev.data||{};if(!Number.isSafeInteger(offset)||offset<0||offset>=file.size||!Number.isSafeInteger(length)||length<1||length>262144){port.postMessage({error:'Range invalid'});return}try{const bytes=await read(offset,length);port.postMessage({bytes:bytes.buffer},[bytes.buffer])}catch{try{port.postMessage({error:'Video preview cancelled'})}catch{}}};port.postMessage({size:file.size,mime})};
+  navigator.serviceWorker.addEventListener('message',listener);
+  p.stopVideo=()=>{closed=true;flush();navigator.serviceWorker.removeEventListener('message',listener);for(const port of ports)port.close();ports.clear();video.pause();video.removeAttribute('src');video.load();parts.length=0};
+  $("previewStage").replaceChildren(video);
+  video.src=new URL('__relaydrop_video/'+token,new URL('.',location.href)).href;
+  video.addEventListener('error',()=>{if(state.preview!==p)return;if(complete&&p.blob){p.stopVideo();p.stopVideo=null;renderMediaPreview(p,p.blob,'video',mime);previewNotice('Original video fully loaded.')}else previewNotice('Loading original video data. Some formats need more of the file before playback.');});
+  previewNotice('Buffering original video. Playback can begin as soon as the browser has enough data.');
+  d.total=file.size;d.start=performance.now();set('previewProgressLabel','Receiving video');formatProgress(d,0);
+  try{
+    await requestFile(r,file,d,0,async chunk=>{const bytes=chunk.slice();parts.push({offset:received,bytes});received+=bytes.byteLength;flush()});
+    if(state.preview!==p||d.cancelled)return;
+    p.blob=new Blob(parts.map(x=>x.bytes),{type:mime});complete=true;
+    if(video.error){p.stopVideo();p.stopVideo=null;renderMediaPreview(p,p.blob,'video',mime)}
+    previewNotice('Original video fully buffered.');
+  }catch(err){failed=true;flush();throw err}
+}
+videoWorker();
+
 async function previewFile(file){
   const r=state.receiver;if(!r?.conn?.open||state.download)return;
   if(state.preview)disposePreview();
@@ -873,7 +919,7 @@ async function previewFile(file){
   previewStageMessage("File information","Choose Download file to save the original.");
   if(!$("previewDialog").open)$("previewDialog").showModal();
   const {kind,mime}=format;
-  if(r.progressivePreview&&["image","video"].includes(kind)){p.format=format;p.variants=new Map();p.target="auto";p.shown=null;previewStageMessage("Loading 108p preview","The sender is preparing the first reduced-quality version.");show("previewQualityRow",true);$("previewQuality").value="auto";await runProgressive(p);return}
+  if(r.progressivePreview&&kind==="image"){p.format=format;p.variants=new Map();p.target="auto";p.shown=null;previewStageMessage("Loading 108p preview","The sender is preparing the first reduced-quality version.");show("previewQualityRow",true);$("previewQuality").value="auto";await runProgressive(p);return}
   if(kind==="unknown"){
     previewStageMessage("No inline preview","This file type does not have a safe built-in viewer. You can still download the original.");return
   }
@@ -897,6 +943,8 @@ async function previewFile(file){
       if(state.preview!==p)return;
       const result=P.zipEntries(directory,location.count);renderZipPreview(result);
       previewNotice(result.truncated?"Showing the first 1,000 entries. Download the ZIP to view everything.":"Contents only — nothing has been extracted.");
+    }else if(kind==="video"){
+      await streamVideoPreview(p,mime);
     }else{
       const blob=await previewRange(p,0,file.size,"Receiving "+kind+" preview");
       if(state.preview!==p)return;
@@ -926,6 +974,7 @@ if(localMode){set("senderTitle","Share code is live");set("shareLabel","Temporar
 </script>
 </body>
 </html>
+
 
 
 
