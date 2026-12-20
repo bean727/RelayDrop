@@ -145,6 +145,33 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
 :root[data-theme="light"] footer{border-color:#ccdaed;color:#637995}
 :root[data-theme="light"] footer span:first-child{color:#415c80}
 @media(max-width:520px){.top-controls{gap:9px}.icon-button{width:38px;height:38px;flex-basis:38px}.settings-header{padding:14px 16px}.settings-body{padding:16px}.close-icon{width:34px;height:34px;flex-basis:34px}}
+/* Shared controls and extra themes */
+.preview-quality-row,.receive-tools,.share-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.preview-quality-row{justify-content:space-between;margin:14px 20px 0;font-size:14px;color:var(--muted)}.receive-tools{margin-bottom:12px}.share-tools{margin:10px 0 0}.receive-tools input,.receive-tools select,.preview-quality-row select{min-width:0;background:var(--theme-surface);color:var(--text);border:1px solid var(--theme-border);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px}.receive-tools input{flex:1 1 155px}.receive-tools select{flex:0 1 auto}.receive-tools input::placeholder{color:var(--muted)}#fileSearchEmpty{padding:12px 3px}.file-list.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;padding:9px;max-height:420px}.file-grid .file-row{border:1px solid var(--border);border-radius:10px;display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-items:center;gap:8px;padding:13px 9px}.file-grid .file-icon{grid-column:1/-1;width:64px;height:65px;font-size:15px}.file-grid .file-info{grid-column:1/-1;width:100%;text-align:center}.file-grid .file-action{width:100%;font-size:12px;min-height:34px;padding:6px}.settings-dialog .theme-options{display:grid;grid-template-columns:1fr 1fr}.settings-dialog{width:min(670px,calc(100% - 28px))}.theme-option{padding:11px;gap:10px}.theme-option-text strong{font-size:14px}.theme-option-text>span{font-size:12px}.theme-swatch{width:54px;height:43px}.theme-option input{width:16px;height:16px}
+@media(max-width:600px){.settings-dialog .theme-options{grid-template-columns:1fr}.theme-swatch{width:65px;height:45px}.preview-quality-row{margin:10px 12px 0}.file-list.file-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+:root[data-theme="midnight"]{--bg:#08090b;--panel:#10151d;--panel2:#141b25;--text:#eef4ff;--muted:#99adc5;--border:#293c54;--blue:#3e9dff;--blue2:#8acbff;--theme-gradient:radial-gradient(ellipse at 62% -15%,#102b49 0%,transparent 44%),#08090b;--surface:#0c121b;--accent-bg:#17314d;--accent-border:#346c99;--primary:#1473cf;--primary-hover:#2689e7;--ink:#fff;--shadow:#0008}
+:root[data-theme="terminal"]{--bg:#0b100c;--panel:#111b14;--panel2:#17241b;--text:#ddf7de;--muted:#90b99a;--border:#2c4933;--blue:#58db75;--blue2:#8ef6a1;--theme-gradient:radial-gradient(ellipse at 55% -20%,#203d28 0%,transparent 52%),#0b100c;--surface:#101a12;--accent-bg:#1f3a25;--accent-border:#3e8450;--primary:#4bbf65;--primary-hover:#76e28e;--ink:#09200e;--shadow:#0006}
+:root[data-theme="aurora"]{--bg:#141328;--panel:#252038;--panel2:#2b2641;--text:#f6efff;--muted:#b9b2d3;--border:#514361;--blue:#a98dfb;--blue2:#b3a2ff;--theme-gradient:radial-gradient(ellipse at 5% -10%,#573c89 0%,transparent 45%),radial-gradient(ellipse at 97% 10%,#185a65 0%,transparent 42%),#141328;--surface:#211d33;--accent-bg:#313b55;--accent-border:#5d7b97;--primary:#9071df;--primary-hover:#b09af2;--ink:#161227;--shadow:#0a061e55}
+:root[data-theme="ember"]{--bg:#1d1412;--panel:#30231f;--panel2:#382923;--text:#fff1e7;--muted:#c1afa2;--border:#5a4338;--blue:#f6a14e;--blue2:#ffc179;--theme-gradient:radial-gradient(ellipse at 57% -15%,#67412c 0%,transparent 50%),#1d1412;--surface:#281d19;--accent-bg:#4d3325;--accent-border:#895c3e;--primary:#ed8f3d;--primary-hover:#ffb965;--ink:#2a190e;--shadow:#09050270}
+:root[data-theme="frosted"]{--bg:#162238;--panel:#293b50be;--panel2:#344d64ad;--text:#eff8ff;--muted:#b5c9de;--border:#6a8ca65e;--blue:#80c7ef;--blue2:#a5daff;--theme-gradient:radial-gradient(ellipse at 18% 0%,#355e84 0%,transparent 48%),radial-gradient(ellipse at 93% 12%,#315b61 0%,transparent 45%),#18273d;--surface:#172a40a8;--accent-bg:#4063869c;--accent-border:#7aa6c794;--primary:#77bde8;--primary-hover:#a7d8f5;--ink:#102941;--shadow:#09142550}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]){--preview-button-bg:var(--accent-bg);--preview-button-border:var(--accent-border);--preview-button-text:var(--blue2);--preview-button-hover:var(--panel2);--preview-modal-bg:var(--panel);--preview-modal-border:var(--border);--preview-backdrop:#070a10be;--preview-divider:var(--border);--preview-stage-bg:var(--surface);--preview-stage-border:var(--border);--preview-text:var(--text);--preview-footer-bg:var(--surface);--preview-archive-line:var(--border);--theme-surface:var(--surface);--theme-border:var(--border);--theme-selected-bg:var(--accent-bg);--theme-selected-border:var(--blue2);--settings-bg:var(--panel);--settings-header:var(--surface);--settings-border:var(--border);--settings-text:var(--text);--icon-bg:var(--accent-bg);--icon-border:var(--accent-border);--icon-hover:var(--panel2);--icon-text:var(--blue2)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) body{background:var(--theme-gradient)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) :is(.top,footer,.divider,.tabs,.file-list,.file-row,.download-progress){border-color:var(--border)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) .brand-mark{background:var(--primary);box-shadow:none}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) :is(.transfer-card,.side-panel){background:var(--panel);border-color:var(--border);box-shadow:0 16px 44px var(--shadow)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) :is(.tabs,.drop-zone,.file-row,.download-progress,.input-group input){background:var(--surface);border-color:var(--border);color:var(--text)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) :is(.tab.active,.tab:hover,.drop-zone:hover,.drop-zone.dragging,.upload-icon,.file-icon,.receive-illustration,.step-icon,.button.secondary,.notice){background:var(--accent-bg);border-color:var(--accent-border);color:var(--blue2)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) .button.primary{background:var(--primary);border-color:var(--primary);color:var(--ink);box-shadow:none}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) .button.primary:hover:not(:disabled){background:var(--primary-hover)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) :is(.text-button,.brand>span:last-child,.hero h1 span,.lock-icon){color:var(--blue2)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) :is(.hero p,.field-label,.top-note,footer){color:var(--muted)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) .progress-track{background:var(--border)}
+:root:is([data-theme="midnight"],[data-theme="terminal"],[data-theme="aurora"],[data-theme="ember"],[data-theme="frosted"]) .progress-track div{background:linear-gradient(90deg,var(--primary),var(--blue2))}
+:root[data-theme="terminal"] .hero h1,:root[data-theme="terminal"] .brand{font-family:ui-monospace,Consolas,monospace;letter-spacing:-.06em}:root[data-theme="frosted"] :is(.transfer-card,.side-panel,.preview-dialog,.settings-dialog){backdrop-filter:blur(18px);border-radius:21px}
+.midnight-swatch{background:#08090b;border-color:#293c54}.midnight-swatch i:first-child{background:#3e9dff}.midnight-swatch i:nth-child(2){background:#17314d}.midnight-swatch i:nth-child(3){background:#10151d}
+.terminal-swatch{background:#0b100c;border-color:#2c4933}.terminal-swatch i:first-child{background:#58db75}.terminal-swatch i:nth-child(2){background:#1f3a25}.terminal-swatch i:nth-child(3){background:#111b14}
+.aurora-swatch{background:#211d33;border-color:#514361}.aurora-swatch i:first-child{background:#a98dfb}.aurora-swatch i:nth-child(2){background:#276268}.aurora-swatch i:nth-child(3){background:#513c72}
+.ember-swatch{background:#1d1412;border-color:#5a4338}.ember-swatch i:first-child{background:#f6a14e}.ember-swatch i:nth-child(2){background:#4d3325}.ember-swatch i:nth-child(3){background:#30231f}
+.frosted-swatch{background:#162238;border-color:#6a8ca6}.frosted-swatch i:first-child{background:#80c7ef}.frosted-swatch i:nth-child(2){background:#406386}.frosted-swatch i:nth-child(3){background:#344d64}
 
 </style>
   
@@ -175,7 +202,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
             <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose or drop files">
               <div class="upload-icon"><span>↑</span></div>
               <h2>Drop files here</h2>
-              <p>or choose files from your device</p>
+              <p>or choose files, folders, or paste from your clipboard</p>
               <div class="selection-buttons"><button class="button primary small" id="chooseFiles">Choose files</button><button class="button secondary small" id="chooseFolder">Choose folder</button></div>
               <input id="fileInput" type="file" multiple hidden><input id="folderInput" type="file" webkitdirectory multiple hidden>
             </div>
@@ -189,7 +216,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
             <div class="share-heading"><div class="live-icon"><span></span></div><div><h2 id="senderTitle">Share link is live</h2><p id="shareStatus" role="status">Waiting for a recipient</p></div></div>
             <label id="shareLabel" class="field-label" for="shareUrl">Temporary download link</label>
             <div class="input-group"><input id="shareUrl" readonly><button id="copyLink" class="button primary">Copy link</button></div>
-            <div class="notice" id="shareNotice">Keep this tab open until the downloads finish. Anyone with the link can access your selected files while sharing is active.</div>
+            <div class="share-tools"><button id="copyDiscord" class="button secondary small">Copy Discord message</button><button id="nativeShare" class="button secondary small" hidden>Share via device</button></div><div class="notice" id="shareNotice">Keep this tab open until the downloads finish. Anyone with the link can access your selected files while sharing is active.</div>
             <div class="section-head share-list-head"><h3 id="shareSummary">Sharing files</h3><span id="recipientCount" class="subtle">0 connected</span></div>
             <div id="sharingFiles" class="file-list"></div>
             <div id="senderTransfers" class="transfer-log"></div>
@@ -206,7 +233,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
             <div class="share-heading"><div class="live-icon"><span></span></div><div><h2 id="receiveHeading">Connecting…</h2><p id="receiveStatus" role="status">Looking for the sender</p></div></div>
             <div id="receivedSection" hidden>
               <div class="section-head share-list-head"><h3 id="receiveSummary">Available files</h3><span id="receiveTotal" class="subtle"></span></div>
-              <div id="receivedFiles" class="file-list"></div>
+              <div class="receive-tools"><input id="fileSearch" type="search" placeholder="Find a file…" aria-label="Find received files"><select id="fileSort" aria-label="Sort files"><option value="original">Original order</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select><button id="gridToggle" type="button" class="button secondary small" aria-pressed="false">Grid</button></div><div id="receivedFiles" class="file-list"></div><p id="fileSearchEmpty" class="subtle" hidden>No matching files.</p>
               <div id="downloadProgress" class="download-progress" hidden><div class="section-head"><span id="progressLabel">Downloading</span><span id="progressPercent">0%</span></div><div class="progress-track"><div id="progressFill"></div></div><div class="section-head subtle"><span id="progressDetail">Starting transfer</span><button id="cancelDownload" class="text-button danger-text">Cancel</button></div></div>
               <div class="action-row"><p class="subtle">Files are received directly from the sender.</p><button id="downloadAll" class="button primary">Download all (.zip)</button></div>
             </div>
@@ -249,13 +276,18 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
               <span class="theme-option-text"><strong>Glacier</strong><span>Light blue and white</span></span>
               <input type="radio" name="theme" value="light">
             </label>
+<label class="theme-option" data-theme-choice="midnight"><span class="theme-swatch midnight-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="theme-option-text"><strong>Midnight</strong><span>OLED black and electric blue</span></span><input type="radio" name="theme" value="midnight"></label>
+<label class="theme-option" data-theme-choice="terminal"><span class="theme-swatch terminal-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="theme-option-text"><strong>Terminal</strong><span>Retro black and green</span></span><input type="radio" name="theme" value="terminal"></label>
+<label class="theme-option" data-theme-choice="aurora"><span class="theme-swatch aurora-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="theme-option-text"><strong>Aurora</strong><span>Violet and teal glow</span></span><input type="radio" name="theme" value="aurora"></label>
+<label class="theme-option" data-theme-choice="ember"><span class="theme-swatch ember-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="theme-option-text"><strong>Ember</strong><span>Warm graphite and orange</span></span><input type="radio" name="theme" value="ember"></label>
+<label class="theme-option" data-theme-choice="frosted"><span class="theme-swatch frosted-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="theme-option-text"><strong>Frosted</strong><span>Translucent cool glass</span></span><input type="radio" name="theme" value="frosted"></label>
           </fieldset>
           <p id="themeStatus" class="subtle" role="status"></p>
     </section>
   </dialog>
   <dialog id="previewDialog" class="preview-dialog" aria-labelledby="previewTitle">
     <header class="preview-header"><div class="preview-heading"><span id="previewFileIcon" class="file-icon">FILE</span><div><h2 id="previewTitle">File preview</h2><p id="previewMeta" class="subtle"></p></div></div><button id="closePreview" class="remove preview-close" aria-label="Close preview">×</button></header>
-    <div id="previewStage" class="preview-stage"></div>
+    <div id="previewQualityRow" class="preview-quality-row" hidden><label for="previewQuality">Preview quality</label><select id="previewQuality"><option value="auto">Auto · 108p to original</option><option value="108">108p</option><option value="240">240p</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="original">Original</option></select></div><div id="previewStage" class="preview-stage"></div>
     <div id="previewLoading" class="preview-loading" hidden><div class="section-head"><span id="previewProgressLabel">Receiving preview</span><span id="previewPercent">0%</span></div><div class="progress-track"><div id="previewFill"></div></div><p id="previewDetail" class="subtle"></p></div>
     <p id="previewNotice" class="preview-notice" role="status" hidden></p>
     <footer class="preview-footer"><span class="subtle">Previewing does not save a file to your device.</span><button id="previewDownload" class="button primary">Download file</button></footer>
@@ -413,7 +445,27 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2.8rem,7vw,4.75rem);letter-spacing:-.06em
     }
     return {entries,count,truncated:count>entries.length};
   }
-  const api={MEDIA_LIMIT,TEXT_LIMIT,ZIP_DIRECTORY_LIMIT,classify,zipDirectoryLocation,zipEntries};
+  const QUALITY_LEVELS=[108,240,480,720,1080],MAX_VARIANT=8*1024*1024;
+  function scaledDimensions(w,h,quality){if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1||!QUALITY_LEVELS.includes(quality))throw new Error("Invalid preview dimensions.");const scale=Math.min(1,quality/h,quality*2/w);return [Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale))]}
+  async function visualPreview(file,metadata,quality){
+    const {kind,mime}=classify(metadata);if(!QUALITY_LEVELS.includes(quality)||!["image","video"].includes(kind))throw Error("Unsupported visual preview.");
+    let source,url,cleanup=()=>{};
+    try{
+      const typed=file.slice(0,file.size,mime);
+      if(kind==="image"){
+        if(typeof createImageBitmap==="function"){try{source=await createImageBitmap(typed);cleanup=()=>source.close()}catch{}}
+        if(!source){url=URL.createObjectURL(typed);const img=new Image();source=img;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("Image preview took too long.")),20000);img.onload=()=>{clearTimeout(timer);resolve()};img.onerror=()=>{clearTimeout(timer);reject(Error("Image could not be decoded."))};img.src=url})}
+      }else{
+        url=URL.createObjectURL(typed);const video=document.createElement("video");source=video;video.muted=true;video.preload="auto";video.playsInline=true;cleanup=()=>{video.pause();video.removeAttribute("src");video.load()};
+        await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("Video preview took too long.")),22000);video.onloadeddata=()=>{clearTimeout(timer);resolve()};video.onerror=()=>{clearTimeout(timer);reject(Error("Video could not be decoded."))};video.src=url;video.load()});
+      }
+      const w=source.videoWidth||source.naturalWidth||source.width,h=source.videoHeight||source.naturalHeight||source.height,[width,height]=scaledDimensions(w,h,quality);
+      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas preview unavailable.");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(source,0,0,width,height);
+      const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Could not encode preview.")),"image/webp",quality<=240?.68:.85));
+      if(blob.size>MAX_VARIANT)throw Error("Preview exceeds the safe size limit.");return blob;
+    }finally{try{cleanup()}catch{}if(url)URL.revokeObjectURL(url)}
+  }
+  const api={MEDIA_LIMIT,TEXT_LIMIT,ZIP_DIRECTORY_LIMIT,QUALITY_LEVELS,MAX_VARIANT,scaledDimensions,visualPreview,classify,zipDirectoryLocation,zipEntries};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.RelayPreview=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
 
@@ -432,9 +484,9 @@ function tab(mode){
 $("sendTab").onclick=()=>tab("send");$("receiveTab").onclick=()=>tab("receive");
 const themeKey="relaydrop-theme";
 function setTheme(value,persist=true){
-  const theme=["classic","charcoal","light"].includes(value)?value:"classic";
+  const theme=["classic","charcoal","light","midnight","terminal","aurora","ember","frosted"].includes(value)?value:"classic";
   document.documentElement.dataset.theme=theme;
-  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="charcoal"?"#1e1f22":theme==="light"?"#edf4ff":"#0d1525";
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=({classic:"#0d1525",charcoal:"#1e1f22",light:"#edf4ff",midnight:"#08090b",terminal:"#0b100c",aurora:"#141328",ember:"#1d1412",frosted:"#162238"})[theme];
   for(const option of document.querySelectorAll("[data-theme-choice]")){
     const selected=option.dataset.themeChoice===theme;option.classList.toggle("selected",selected);const input=option.querySelector("input");if(input)input.checked=selected;
   }
@@ -495,6 +547,7 @@ $("dropZone").addEventListener("drop",async e=>{
   e.preventDefault();$("dropZone").classList.remove("dragging");const items=[...e.dataTransfer.items],fallback=[...e.dataTransfer.files];const entries=items.map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
   try{if(entries.length){const all=[];for(const ent of entries){all.push(...await readEntry(ent));if(all.length>5000)break}addFiles(all)}else addFiles(fallback)}catch(err){addFiles(fallback);showError("send","Some dropped files could not be read: "+errorText(err))}
 });
+window.addEventListener("paste",e=>{if(e.target?.closest?.("input,textarea,[contenteditable]")||$("sendPanel").hidden||state.sender)return;const files=[...(e.clipboardData?.files||[])];if(files.length){e.preventDefault();addFiles(files)}});
 window.addEventListener("dragover",e=>e.preventDefault());window.addEventListener("drop",e=>e.preventDefault());
 function senderStatus(session){
   if(state.sender!==session)return;
@@ -522,7 +575,7 @@ function incoming(session,conn){
     try{
       if(!client.authorized){
         if(msg?.t!=="hello"||msg.secret!==session.secret){conn.close();cleanup();return}
-        client.authorized=true;clearTimeout(timeout);conn.send({t:"manifest",files:session.manifest,features:{rangePreview:true}});senderStatus(session);return
+        client.authorized=true;clearTimeout(timeout);conn.send({t:"manifest",files:session.manifest,features:{rangePreview:true,progressivePreview:true}});senderStatus(session);return
       }
       if(msg?.t==="ack"){
         if(client.ack&&msg.offset===client.ack.offset&&msg.id===client.fileId)client.ack.resolve();
@@ -533,11 +586,14 @@ function incoming(session,conn){
       const file=session.files.find(f=>f.id===msg.id);
       if(!file||client.transferring){conn.send({t:"error",message:"This file is unavailable or another download is active."});return}
       let range=null;if(msg.start!==undefined||msg.end!==undefined){if(!Number.isSafeInteger(msg.start)||!Number.isSafeInteger(msg.end)||msg.start<0||msg.end<msg.start||msg.end>file.size){conn.send({t:"error",message:"Invalid preview range."});return}range={start:msg.start,end:msg.end}}
+      const quality=msg.quality,variant=quality!==undefined;if(variant&&(!P.QUALITY_LEVELS.includes(quality)||range||msg.purpose!=="preview")){conn.send({t:"preview-unavailable",id:file.id,message:"Invalid preview quality."});return}
       const isPreview=msg.purpose==="preview";client.transferring=true;client.cancelled=false;client.last=(isPreview?"Preview: ":"")+file.name;client.percent=0;client.fileId=file.id;senderStatus(session);
       try{
-        await T.sendFile(conn,file,client,(offset,size)=>{client.percent=size?offset/size*100:100;senderStatus(session)},range);
+        const entry=variant?{...file,file:await P.visualPreview(file.file,file,quality)}:file;
+        if(client.cancelled)throw Error("Transfer cancelled.");
+        await T.sendFile(conn,entry,client,(offset,size)=>{client.percent=size?offset/size*100:100;senderStatus(session)},range);
         if(!isPreview)session.completed++;client.percent=100;
-      }catch(err){if(conn.open&&!client.cancelled)conn.send({t:"error",message:errorText(err)});client.last=""}
+      }catch(err){if(conn.open&&!client.cancelled)conn.send(variant?{t:"preview-unavailable",id:file.id,message:errorText(err)}:{t:"error",message:errorText(err)});client.last=""}
       finally{client.transferring=false;client.ack=null;if(client.cancelled&&conn.open){try{conn.send({t:"cancelled",id:file.id})}catch{}}senderStatus(session)}
     }catch(err){try{conn.close()}catch{}cleanup()}
   })
@@ -567,6 +623,8 @@ $("copyLink").onclick=async()=>{
   setTimeout(()=>set("copyLink",copyLabel),2200)
 };
 $("shareUrl").onclick=()=> $("shareUrl").select();
+$("copyDiscord").onclick=async()=>{const code=$("shareUrl").value,text=localMode?"RelayDrop transfer code: "+code+" — open RelayDrop, choose Receive, and paste this code.":"Download from my RelayDrop share: "+code+" — keep the link private; my device must stay online.";try{await navigator.clipboard.writeText(text);set("copyDiscord","Copied!")}catch{$("shareUrl").select();set("copyDiscord","Copy the selected link")}setTimeout(()=>set("copyDiscord","Copy Discord message"),2500)};
+if(navigator.share){show("nativeShare",true);$("nativeShare").onclick=async()=>{try{await navigator.share(localMode?{title:"RelayDrop",text:$("shareUrl").value}:{title:"RelayDrop",url:$("shareUrl").value})}catch{}}}
 function receiverReset(message=""){
   const r=state.receiver;state.receiver=null;
   if(r){clearTimeout(r.timer);try{r.conn?.close()}catch{}try{r.peer?.destroy()}catch{}}
@@ -577,13 +635,24 @@ function receiverReset(message=""){
 }
 function formatProgress(download,offset){
   const now=performance.now(),total=download.total;
-  const percent=total?Math.min(100,offset/total*100):100,elapsed=Math.max(0.001,(now-download.start)/1000),rate=offset/elapsed;
-  if(download.preview){set("previewPercent",Math.floor(percent)+"%");$("previewFill").style.width=percent+"%";set("previewDetail",T.bytes(offset)+" / "+T.bytes(total)+(offset>0?" · "+T.bytes(rate)+"/s":""));return}
-  set("progressPercent",Math.floor(percent)+"%");$("progressFill").style.width=percent+"%";set("progressDetail",T.bytes(offset)+" / "+T.bytes(total)+(offset>0?" · "+T.bytes(rate)+"/s":""));
+  const percent=total?Math.min(100,offset/total*100):100,elapsed=Math.max(0.001,(now-download.start)/1000),rate=offset/elapsed;const remaining=rate>0?Math.max(0,Math.ceil((total-offset)/rate)):null;const eta=remaining!==null&&offset<total?(remaining<60?remaining+"s":Math.floor(remaining/60)+"m "+remaining%60+"s")+" left":"";
+  if(download.preview){set("previewPercent",Math.floor(percent)+"%");$("previewFill").style.width=percent+"%";set("previewDetail",T.bytes(offset)+" / "+T.bytes(total)+(offset>0?" · "+T.bytes(rate)+"/s":"")+(eta?" · "+eta:""));return}
+  set("progressPercent",Math.floor(percent)+"%");$("progressFill").style.width=percent+"%";set("progressDetail",T.bytes(offset)+" / "+T.bytes(total)+(offset>0?" · "+T.bytes(rate)+"/s":"")+(eta?" · "+eta:""));
 }
+let gridMode=false;try{gridMode=localStorage.getItem("relaydrop-grid")==="true"}catch{}
+function renderReceiveFiles(r){
+  if(!r?.files)return;const list=$("receivedFiles"),q=$("fileSearch").value.trim().toLowerCase(),sort=$("fileSort").value;let files=r.files.filter(f=>(f.path||f.name).toLowerCase().includes(q));
+  if(sort==="name")files.sort((a,b)=>(a.path||a.name).localeCompare(b.path||b.name));if(sort==="size")files.sort((a,b)=>b.size-a.size);
+  list.classList.toggle("file-grid",gridMode);$("gridToggle").setAttribute("aria-pressed",String(gridMode));set("gridToggle",gridMode?"List":"Grid");
+  const rows=files.map(f=>createRow(f,()=>downloadFiles([f],false),"Download",()=>previewFile(f)));list.replaceChildren(...rows);show("fileSearchEmpty",files.length===0);
+  if(state.download)for(const b of list.querySelectorAll(".file-action"))b.disabled=true;
+  set("receiveSummary",q?files.length+" of "+r.files.length+" files":formatCount(r.files.length,"file")+" available");
+}
+$("fileSearch").oninput=()=>renderReceiveFiles(state.receiver);
+$("fileSort").onchange=()=>renderReceiveFiles(state.receiver);
+$("gridToggle").onclick=()=>{gridMode=!gridMode;try{localStorage.setItem("relaydrop-grid",String(gridMode))}catch{}renderReceiveFiles(state.receiver)};
 function renderReceive(r){
-  const list=$("receivedFiles");
-  list.replaceChildren(...r.files.map(f=>createRow(f,()=>downloadFiles([f],false),"Download",()=>previewFile(f))));
+  $("fileSearch").value="";renderReceiveFiles(r);
   set("receiveSummary",formatCount(r.files.length,"file")+" available");set("receiveTotal",T.bytes(totalOf(r.files)));
   set("downloadAll",r.files.length===1?"Download file":"Download all (.zip)");
   $("downloadAll").disabled=!r.files.length||(r.files.length>1&&T.zipEstimate(r.files)>0xffffffff);
@@ -593,12 +662,13 @@ function renderReceive(r){
 function receiveMessage(r,msg){
   r.queue=r.queue.then(async()=>{
     if(state.receiver!==r)return;
-    if(msg?.t==="manifest"){if(r.files)return;r.files=T.validateManifest(msg.files);r.rangePreview=msg.features?.rangePreview===true;clearTimeout(r.timer);renderReceive(r);return}
+    if(msg?.t==="manifest"){if(r.files)return;r.files=T.validateManifest(msg.files);r.rangePreview=msg.features?.rangePreview===true;r.progressivePreview=msg.features?.progressivePreview===true;clearTimeout(r.timer);renderReceive(r);return}
     if(msg?.t==="error")throw new Error(msg.message||"The sender reported an error.");
     const req=state.request;if(!req)return; req.touch();
     if(req.cancelled){if((msg?.t==="cancelled"||msg?.t==="end")&&msg.id===req.file.id){state.request=null;req.reject(new Error("Preview cancelled."))}return}
     if(msg?.t==="cancelled")return;
-    if(msg?.t==="begin"){if(msg.id!==req.file.id||msg.size!==req.expectedSize||req.begun)throw new Error("File metadata changed unexpectedly.");req.begun=true;return}
+    if(msg?.t==="preview-unavailable"&&req.quality&&msg.id===req.file.id){state.request=null;req.reject(Error(msg.message||"Reduced preview unavailable."));return}
+    if(msg?.t==="begin"){if(msg.id!==req.file.id||req.begun)throw new Error("File metadata changed unexpectedly.");if(req.quality){if(!Number.isSafeInteger(msg.size)||msg.size<1||msg.size>P.MAX_VARIANT)throw Error("Invalid preview size.");req.expectedSize=msg.size;req.download.total=msg.size;formatProgress(req.download,0)}else if(msg.size!==req.expectedSize)throw Error("File metadata changed unexpectedly.");req.begun=true;return}
     const chunk=await T.decodeBinary(msg);
     if(chunk){
       if(!req.begun||req.received+chunk.byteLength>req.expectedSize)throw new Error("Unexpected file data.");
@@ -616,13 +686,15 @@ function receiveMessage(r,msg){
     }
   }).catch(err=>{if(state.receiver===r)receiverReset(errorText(err))})
 }
-function connect(value){
+let retryTimer=null;
+function connect(value,attempt=0){
+  clearTimeout(retryTimer);retryTimer=null;
   let link;try{link=T.parseLink(value)}catch(err){showError("receive",errorText(err));return}
   if(state.receiver)receiverReset();showError("receive");tab("receive");
   $("receiveLink").value=value;show("receiveSetup",false);show("receiveActive",true);show("receivedSection",false);
   set("receiveHeading","Connecting…");set("receiveStatus","Looking for the sender");$("connect").disabled=true;
   const r={link,peer:null,conn:null,files:null,queue:Promise.resolve(),timer:null};state.receiver=r;
-  const fail=message=>{if(state.receiver===r)receiverReset(message)};
+  const fail=message=>{if(state.receiver!==r)return;const retry=(r.files||attempt>0)&&!state.download&&attempt<2;receiverReset(message);if(retry){showError("receive",message+" Retrying automatically…");retryTimer=setTimeout(()=>{if(!state.receiver&&$("receiveLink").value===value)connect(value,attempt+1)},1800)}};
   try{
     const peer=T.makePeer();r.peer=peer;r.timer=setTimeout(()=>fail("Could not connect. Make sure the sender still has the share open. This network may block direct connections."),30000);
     peer.on("open",()=>{
@@ -638,14 +710,14 @@ function connect(value){
     peer.on("disconnected",()=>{if(state.receiver===r&& !r.conn?.open)fail("The signaling connection closed. Please reconnect.")})
   }catch(err){fail(errorText(err))}
 }
-$("connect").onclick=()=>connect($("receiveLink").value.trim());
+$("connect").onclick=()=>connect($("receiveLink").value.trim());$("receiveLink").oninput=()=>{clearTimeout(retryTimer);retryTimer=null};
 $("receiveLink").onkeydown=e=>{if(e.key==="Enter")$("connect").click()};
-$("disconnect").onclick=()=>{receiverReset();if(location.hash.startsWith("#receive="))history.replaceState(null,"",location.pathname)};
-function requestFile(r,file,download,base,write,range=null){
+$("disconnect").onclick=()=>{clearTimeout(retryTimer);retryTimer=null;receiverReset();if(location.hash.startsWith("#receive="))history.replaceState(null,"",location.pathname)};
+function requestFile(r,file,download,base,write,range=null,quality=null){
   if(!r.conn?.open||state.receiver!==r||download.cancelled)throw new Error("The connection closed.");
   return new Promise((resolve,reject)=>{
-    let timer; const clear=()=>clearTimeout(timer); const touch=()=>{clear();timer=setTimeout(()=>{if(state.receiver===r)receiverReset("The transfer timed out. Reconnect and try again.")},60000)}; state.request={file,download,base,write,expectedSize:range?range.end-range.start:file.size,received:0,begun:false,touch,resolve:()=>{clear();resolve()},reject:err=>{clear();reject(err)}};touch();
-    try{r.conn.send({t:"request",id:file.id,...(range?{start:range.start,end:range.end}:{}),...(download.preview?{purpose:"preview"}:{})})}catch(err){clear();state.request=null;reject(err)}
+    let timer; const clear=()=>clearTimeout(timer); const touch=()=>{clear();timer=setTimeout(()=>{if(state.receiver===r)receiverReset("The transfer timed out. Reconnect and try again.")},60000)}; state.request={file,download,base,write,quality,expectedSize:quality?null:range?range.end-range.start:file.size,received:0,begun:false,touch,resolve:()=>{clear();resolve()},reject:err=>{clear();reject(err)}};touch();
+    try{r.conn.send({t:"request",id:file.id,...(range?{start:range.start,end:range.end}:{}),...(download.preview?{purpose:"preview"}:{}),...(quality?{quality}:{})})}catch(err){clear();state.request=null;reject(err)}
   })
 }
 async function downloadFiles(files,zip){
@@ -702,7 +774,7 @@ function disposePreview(){
     const req=state.request;
     if(req&&req.download===p.download){if(p.receiver.rangePreview&&p.receiver.conn?.open){req.cancelled=true;try{p.receiver.conn.send({t:"cancel",id:req.file.id})}catch{receiverReset("Connection interrupted. Reconnect to receive another file.")}}else{receiverReset("Preview cancelled. Reconnect to receive another file.")}}
   }
-  p.blob=null;
+  p.blob=null;p.variants?.clear();
 }
 $("closePreview").onclick=()=>{disposePreview();$("previewDialog").close()};
 $("previewDialog").addEventListener("close",disposePreview);
@@ -736,6 +808,43 @@ async function previewRange(p,start,end,label){
   if(actualStart===0&&actualEnd===file.size)p.blob=blob;
   return blob.slice(start-actualStart,end-actualStart)
 }
+async function previewVariant(p,quality){
+  if(p.variants.has(quality))return p.variants.get(quality);
+  const d=p.download,chunks=[];d.total=0;d.start=performance.now();set("previewProgressLabel","Loading "+quality+"p "+(p.format.kind==="video"?"poster":"preview"));set("previewPercent","…");$("previewFill").style.width="0%";set("previewDetail","Preparing preview on sender");
+  await requestFile(p.receiver,p.file,d,0,async c=>chunks.push(c.slice()),null,quality);
+  const blob=new Blob(chunks,{type:"image/webp"});p.variants.set(quality,blob);return blob;
+}
+async function runProgressive(p){
+  if(state.preview!==p||p.loading||state.download)return;
+  const r=p.receiver,file=p.file,{kind,mime}=p.format,d={preview:true,total:0,start:performance.now(),cancelled:false};
+  p.download=d;p.loading=true;state.download=d;previewActionsLocked(true,r);$("previewDownload").disabled=true;show("previewLoading",true);
+  try{
+    while(state.preview===p&&!d.cancelled){
+      const target=$("previewQuality").value;let next;
+      if(target==="auto"){next=p.blob?"original":P.QUALITY_LEVELS.find(q=>!p.variants.has(q));if(next===undefined)next="original"}
+      else next=target==="original"?"original":Number(target);
+      if(next==="original"){
+        if(file.size>P.MEDIA_LIMIT){if(p.shown===null){const first=await previewVariant(p,108);if(state.preview===p){renderMediaPreview(p,first,"image","image/webp");p.shown=108}}previewNotice("Original is too large for inline playback. The reduced preview is available; download the full file for original quality.");break}
+        if(!p.blob)await previewRange(p,0,file.size,"Loading original quality");
+        if(state.preview!==p||d.cancelled)break;
+        if($("previewQuality").value!==target)continue;
+        if(p.shown!=="original"){renderMediaPreview(p,p.blob,kind,mime);p.shown="original"}
+        previewNotice("Original quality");break;
+      }
+      let blob;try{blob=await previewVariant(p,next)}catch(err){
+        if(d.cancelled||state.preview!==p||state.receiver!==r)throw err;
+        if(file.size<=P.MEDIA_LIMIT){$("previewQuality").value="original";previewNotice("Reduced preview unavailable; loading the original.");continue}
+        throw err;
+      }
+      if(state.preview!==p||d.cancelled)break;
+      renderMediaPreview(p,blob,"image","image/webp");p.shown=next;
+      previewNotice(next+"p "+(kind==="video"?"video poster":"preview")+(target==="auto"?" · Upgrading quality automatically":""));
+      if(target!=="auto"&&$("previewQuality").value===target)break;
+    }
+  }catch(err){if(state.preview===p&&!d.cancelled){if(p.shown===null)previewStageMessage("Preview unavailable",errorText(err));previewNotice("Could not upgrade the preview. You can download the original.")}}
+  finally{p.loading=false;if(state.download===d)state.download=null;if(state.preview===p){show("previewLoading",false);$("previewDownload").disabled=!p.blob&&!r.conn?.open}previewActionsLocked(false,r)}
+}
+$("previewQuality").onchange=()=>{const p=state.preview;if(p?.format&&p.variants&&!p.loading)runProgressive(p)};
 function renderZipPreview(result){
   const wrap=document.createElement("div");wrap.className="archive-preview";
   const head=document.createElement("div");head.className="archive-head";const first=document.createElement("span"),second=document.createElement("span");first.textContent="Archive contents";second.textContent=formatCount(result.count,"entry");head.append(first,second);wrap.append(head);
@@ -744,14 +853,14 @@ function renderZipPreview(result){
   $("previewStage").replaceChildren(wrap);
 }
 function renderMediaPreview(p,blob,kind,mime){
-  const url=URL.createObjectURL(new Blob([blob],{type:mime}));p.url=url;
+  const old=p.url;const url=URL.createObjectURL(new Blob([blob],{type:mime}));p.url=url;if(old)URL.revokeObjectURL(old);
   let el;
   if(kind==="image"){el=document.createElement("img");el.alt=p.file.name;el.className="preview-image"}
   else if(kind==="video"){el=document.createElement("video");el.controls=true;el.playsInline=true;el.className="preview-video"}
   else if(kind==="audio"){el=document.createElement("audio");el.controls=true;el.className="preview-audio"}
   else{el=document.createElement("iframe");el.title="PDF preview: "+p.file.name;el.className="preview-pdf";el.referrerPolicy="no-referrer"}
   el.src=url;
-  el.onerror=()=>{if(state.preview===p){previewStageMessage("Preview unavailable","Your browser could not render this format. You can still save the original file.");previewNotice("The file is available to download.")}};
+  el.onerror=()=>{if(state.preview===p&&p.url===url){previewStageMessage("Preview unavailable","Your browser could not render this format. You can still save the original file.");previewNotice("The file is available to download.")}};
   $("previewStage").replaceChildren(el);
 }
 async function previewFile(file){
@@ -760,10 +869,11 @@ async function previewFile(file){
   const format=P.classify(file),p={file,receiver:r,blob:null,url:null,loading:false,download:null};state.preview=p;
   set("previewTitle",file.path||file.name);$("previewTitle").title=file.path||file.name;set("previewMeta",T.bytes(file.size)+" · "+(file.type||"File"));
   set("previewFileIcon",file.name.includes(".")?file.name.split(".").pop().toUpperCase().slice(0,5):"FILE");
-  previewNotice();show("previewLoading",false);$("previewDownload").disabled=false;
+  previewNotice();show("previewLoading",false);show("previewQualityRow",false);$("previewDownload").disabled=false;
   previewStageMessage("File information","Choose Download file to save the original.");
   if(!$("previewDialog").open)$("previewDialog").showModal();
   const {kind,mime}=format;
+  if(r.progressivePreview&&["image","video"].includes(kind)){p.format=format;p.variants=new Map();p.target="auto";p.shown=null;previewStageMessage("Loading 108p preview","The sender is preparing the first reduced-quality version.");show("previewQualityRow",true);$("previewQuality").value="auto";await runProgressive(p);return}
   if(kind==="unknown"){
     previewStageMessage("No inline preview","This file type does not have a safe built-in viewer. You can still download the original.");return
   }
@@ -807,6 +917,7 @@ async function previewFile(file){
 const openHash=()=>{if(location.hash.startsWith("#receive=")){tab("receive");connect(location.hash)}};
 window.addEventListener("hashchange",openHash);
 if(localMode){set("senderTitle","Share code is live");set("shareLabel","Temporary transfer code");set("shareNotice","Send this code to a recipient who has RelayDrop open. Keep this tab open while files download. Host this HTML file on a public website to create browser links.");set("startShare","Create share code");set("copyLink",copyLabel)}renderSelected();openHash();
+
 
 
 
